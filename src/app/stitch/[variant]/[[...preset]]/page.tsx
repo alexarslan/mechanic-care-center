@@ -18,7 +18,7 @@ const variants = {
 
 type Variant = keyof typeof variants;
 
-async function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
   params: Promise<{ variant: string; preset?: string[] }>;
