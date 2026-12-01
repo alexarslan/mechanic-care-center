@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   ...(basePath ? { basePath } : {}),
   images: {
     unoptimized: true,
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.brandfetch.io",
+        pathname: "/domain/**",
+      },
+    ],
   },
   turbopack: {
     root: import.meta.dirname,

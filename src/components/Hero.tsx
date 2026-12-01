@@ -104,21 +104,21 @@ function BrandStrip({ shop }: { shop: ShopConfig }) {
                   ) : brandfetchClientId && shop.brandDomains[brand] ? (
 
                     <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={brandfetchLogoUrl(shop.brandDomains[brand], brandfetchClientId)}
                         alt={`${brand} logo`}
                         width={230}
                         height={46}
+                        unoptimized
                         className="brandfetch-mark brandfetch-mark--dark-surface brandfetch-mark--native-color h-7 w-auto max-w-[150px] object-contain"
                         loading="lazy"
                       />
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
+                      <Image
                         src={brandfetchLogoUrl(shop.brandDomains[brand], brandfetchClientId, "dark")}
                         alt={`${brand} logo`}
                         width={230}
                         height={46}
+                        unoptimized
                         className="brandfetch-mark brandfetch-mark--light-surface brandfetch-mark--native-color h-7 w-auto max-w-[150px] object-contain"
                         loading="lazy"
                       />
