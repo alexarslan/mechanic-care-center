@@ -97,7 +97,12 @@ function BrandStrip({ shop }: { shop: ShopConfig }) {
             >
               {shop.brands.map((brand) => (
                 <div key={brand} className="flex h-9 shrink-0 items-center">
-                  {brandfetchClientId && shop.brandDomains[brand] ? (
+                  {brand === "Porsche" ? (
+                    <span className="text-sm font-bold tracking-[0.28em] text-foreground">
+                      PORSCHE
+                    </span>
+                  ) : brandfetchClientId && shop.brandDomains[brand] ? (
+
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
