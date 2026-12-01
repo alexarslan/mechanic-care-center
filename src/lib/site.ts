@@ -584,18 +584,27 @@ export const process = [
 export const promotions = [
   {
     icon: "oil_barrel",
-    title: "Oil change offers",
-    body: "Ask about current oil and filter service offers matched to your engine specification and factory interval.",
+    title: "Cold Starts Are Coming",
+    body: "The right oil helps protect your engine as temperatures change. Don't push off your oil change.",
+    cta: "Don't Push It Off",
+    image: "/images/engine.jpg",
+    tone: "#0b6fd1",
   },
   {
     icon: "troubleshoot",
-    title: "Diagnostic offers",
-    body: "Ask about diagnostic offers for warning lights or drivability concerns. Testing scope depends on your vehicle and symptoms.",
+    title: "Check Engine Light",
+    body: "Indicates an engine or emission issue. Don't delay diagnostics — find it before it grows.",
+    cta: "Drive With Caution",
+    image: "/images/bmw.jpg",
+    tone: "#f5a623",
   },
   {
-    icon: "build",
-    title: "Tune-up offers",
-    body: "Ask about tune-up offers for ignition, spark plug, and intake concerns. Recommendations depend on your model and inspection.",
+    icon: "warning",
+    title: "Brake System Warning",
+    body: "Low brake fluid or brake issue after salt season. Immediate attention required.",
+    cta: "Safety Critical",
+    image: "/images/workshop.jpg",
+    tone: "#e23b2e",
   },
 ];
 

@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { assetPath } from "@/lib/assets";
 import { promotions } from "@/lib/site";
 
 export default function Promotions() {
@@ -23,24 +25,48 @@ export default function Promotions() {
           {promotions.map((promotion) => (
             <article
               key={promotion.title}
-              className="flex flex-col rounded-2xl border border-border bg-card p-6"
+              className="group relative flex min-h-[420px] flex-col justify-end overflow-hidden rounded-2xl border border-border"
             >
-              <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary/12 text-primary">
-                <span className="material-symbols-outlined" aria-hidden="true">
-                  {promotion.icon}
+              <Image
+                src={assetPath(promotion.image)}
+                alt=""
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/45 to-background/95" />
+
+              <div className="relative p-6">
+                <span
+                  className="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-xl shadow-lg"
+                  style={{ background: promotion.tone }}
+                >
+                  <span
+                    className="material-symbols-outlined text-3xl text-white"
+                    aria-hidden="true"
+                  >
+                    {promotion.icon}
+                  </span>
                 </span>
+
+                <h3 className="mt-8 text-balance text-2xl font-extrabold uppercase leading-tight tracking-tight text-white sm:text-3xl">
+                  {promotion.title}
+                </h3>
+                <p className="mt-3 max-w-xs text-sm leading-relaxed text-foreground/80">
+                  {promotion.body}
+                </p>
+
+                <a
+                  href="#book"
+                  className="mt-5 inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold text-white transition-transform hover:scale-[1.02]"
+                  style={{ background: promotion.tone }}
+                >
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    shield
+                  </span>
+                  {promotion.cta}
+                </a>
               </div>
-              <h3 className="mt-4 text-base font-semibold">{promotion.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
-                {promotion.body}
-              </p>
-              <a
-                href="#book"
-                className="mt-6 inline-flex items-center gap-2 border-t border-border pt-4 text-xs font-semibold uppercase tracking-wider text-primary transition-colors hover:text-foreground"
-              >
-                Ask about this offer
-                <span aria-hidden="true">&rarr;</span>
-              </a>
             </article>
           ))}
         </div>
