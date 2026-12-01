@@ -5,7 +5,7 @@ export default function Services({ shop = defaultShop }: { shop?: ShopConfig }) 
     <section id="services" className="relative scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">
             {shop.servicesIntro.label}
           </p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -25,7 +25,7 @@ export default function Services({ shop = defaultShop }: { shop?: ShopConfig }) 
               }`}
             >
               {s.featured && (
-                <span className="absolute right-5 top-5 rounded-full bg-primary/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary">
+                <span className="absolute right-5 top-5 rounded-full bg-primary/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary-readable">
                   Popular
                 </span>
               )}

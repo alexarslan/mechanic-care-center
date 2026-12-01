@@ -10,7 +10,7 @@ export default function Booking({ shop = defaultShop }: { shop?: ShopConfig }) {
       />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-start">
         <div className="lg:sticky lg:top-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">
             Request an estimate
           </p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">

@@ -213,11 +213,11 @@ export const europeanShop: ShopConfig = {
     blurb:
       "Vehicle-specific service for BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, and MINI. Ask the shop about support for your exact model.",
     gallery: [
-      { src: "/images/bmw.jpg", alt: "BMW on the lift", label: "BMW", span: "sm:col-span-2 sm:row-span-2" },
-      { src: "/images/mercedes.jpg", alt: "Mercedes-Benz detail", label: "Mercedes-Benz", span: "" },
-      { src: "/images/audi.jpg", alt: "Audi performance", label: "Audi", span: "" },
-      { src: "/images/engine.jpg", alt: "Engine bay service", label: "Engine Care", span: "" },
-      { src: "/images/mercedes-amg-detailing.jpg", alt: "Green Mercedes-AMG GT in a showroom", label: "Detailing", span: "sm:col-span-2" },
+      { src: "/images/bmw.webp", alt: "BMW on the lift", label: "BMW", span: "sm:col-span-2 sm:row-span-2" },
+      { src: "/images/mercedes.webp", alt: "Mercedes-Benz detail", label: "Mercedes-Benz", span: "" },
+      { src: "/images/audi.webp", alt: "Audi performance", label: "Audi", span: "" },
+      { src: "/images/engine.webp", alt: "Engine bay service", label: "Engine Care", span: "" },
+      { src: "/images/mercedes-amg-detailing.webp", alt: "Green Mercedes-AMG GT in a showroom", label: "Detailing", span: "sm:col-span-2" },
     ],
   },
   why: {
@@ -255,7 +255,7 @@ export const europeanShop: ShopConfig = {
         body: "Review the written estimate and approve additional work by phone before repair work proceeds.",
       },
     ],
-    image: { src: "/images/bmw.jpg", alt: "BMW performance sedan on a city street" },
+    image: { src: "/images/bmw.webp", alt: "BMW performance sedan on a city street" },
   },
   faqHeading: "Common questions from Boston's South End and Greater Boston drivers.",
   seasonal: {
@@ -330,11 +330,11 @@ export const trustShop: ShopConfig = {
     blurb:
       "Complete service for Toyota, Honda, Subaru, Ford, Chevrolet, and Jeep. Ask the shop about support for your exact model.",
     gallery: [
-      { src: "/images/engine.jpg", alt: "Engine bay service", label: "Engine Care", span: "sm:col-span-2 sm:row-span-2" },
-      { src: "/images/mercedes.jpg", alt: "Vehicle detail", label: "Detailing", span: "" },
-      { src: "/images/audi.jpg", alt: "Wheels and tires", label: "Tires", span: "" },
-      { src: "/images/bmw.jpg", alt: "Vehicle on the lift", label: "Repairs", span: "" },
-      { src: "/images/bmw-open-road-poster.jpg", alt: "Family car on the road", label: "Road-Trip Ready", span: "sm:col-span-2" },
+      { src: "/images/engine.webp", alt: "Engine bay service", label: "Engine Care", span: "sm:col-span-2 sm:row-span-2" },
+      { src: "/images/mercedes.webp", alt: "Vehicle detail", label: "Detailing", span: "" },
+      { src: "/images/audi.webp", alt: "Wheels and tires", label: "Tires", span: "" },
+      { src: "/images/bmw.webp", alt: "Vehicle on the lift", label: "Repairs", span: "" },
+      { src: "/images/bmw-open-road-poster.webp", alt: "Family car on the road", label: "Road-Trip Ready", span: "sm:col-span-2" },
     ],
   },
   why: {
@@ -372,7 +372,7 @@ export const trustShop: ShopConfig = {
         body: "Digital records of every visit, so you always know what was done, when, and what's coming due.",
       },
     ],
-    image: { src: "/images/workshop.jpg", alt: "Technician at work in the shop" },
+    image: { src: "/images/workshop.webp", alt: "Technician at work in the shop" },
   },
   faqHeading: "Common questions from Riverside and Maple Valley drivers.",
   seasonal: {
@@ -447,11 +447,11 @@ export const performanceShop: ShopConfig = {
     blurb:
       "BMW, Mercedes-AMG, Audi, Porsche, Ford, and Subaru performance service, maintenance, and upgrades. Ask the shop about support for your exact model and build.",
     gallery: [
-      { src: "/images/audi.jpg", alt: "Audi performance", label: "Quattro", span: "sm:col-span-2 sm:row-span-2" },
-      { src: "/images/mercedes-amg-detailing.jpg", alt: "Mercedes-AMG GT", label: "AMG GT", span: "" },
-      { src: "/images/bmw.jpg", alt: "BMW build", label: "M Cars", span: "" },
-      { src: "/images/engine.jpg", alt: "Engine bay build", label: "Builds", span: "" },
-      { src: "/images/mercedes.jpg", alt: "Detail shot", label: "Detailing", span: "sm:col-span-2" },
+      { src: "/images/audi.webp", alt: "Audi performance", label: "Quattro", span: "sm:col-span-2 sm:row-span-2" },
+      { src: "/images/mercedes-amg-detailing.webp", alt: "Mercedes-AMG GT", label: "AMG GT", span: "" },
+      { src: "/images/bmw.webp", alt: "BMW build", label: "M Cars", span: "" },
+      { src: "/images/engine.webp", alt: "Engine bay build", label: "Builds", span: "" },
+      { src: "/images/mercedes.webp", alt: "Detail shot", label: "Detailing", span: "sm:col-span-2" },
     ],
   },
   why: {
@@ -489,7 +489,7 @@ export const performanceShop: ShopConfig = {
         body: "The same crew that builds the track car also services your daily driver, with the same documentation habits.",
       },
     ],
-    image: { src: "/images/audi.jpg", alt: "Performance build in the shop" },
+    image: { src: "/images/audi.webp", alt: "Performance build in the shop" },
   },
   faqHeading: "Common questions from Greater Boston drivers.",
   seasonal: {
@@ -587,24 +587,27 @@ export const promotions = [
     title: "Cold Starts Are Coming",
     body: "The right oil helps protect your engine as temperatures change. Don't push off your oil change.",
     cta: "Don't Push It Off",
-    image: "/images/engine.jpg",
+    image: "/images/engine.webp",
     tone: "#0b6fd1",
+    foreground: "#ffffff",
   },
   {
     icon: "troubleshoot",
     title: "Check Engine Light",
     body: "Indicates an engine or emission issue. Don't delay diagnostics — find it before it grows.",
     cta: "Drive With Caution",
-    image: "/images/bmw.jpg",
+    image: "/images/bmw.webp",
     tone: "#f5a623",
+    foreground: "#08080a",
   },
   {
     icon: "warning",
     title: "Brake System Warning",
     body: "Low brake fluid or brake issue after salt season. Immediate attention required.",
     cta: "Safety Critical",
-    image: "/images/workshop.jpg",
+    image: "/images/workshop.webp",
     tone: "#e23b2e",
+    foreground: "#08080a",
   },
 ];
 

@@ -5,7 +5,7 @@ export default function Process() {
     <section id="process" className="relative py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">
             A clear service process
           </p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -20,7 +20,7 @@ export default function Process() {
           {process.map((p, i) => (
             <div key={p.step} className="relative rounded-2xl border border-border bg-card p-7">
               <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-lg bg-primary/12 font-mono text-sm font-bold text-primary">
+                <span className="grid h-11 w-11 place-items-center rounded-lg bg-primary/12 font-mono text-sm font-bold text-primary-readable">
                   {p.step}
                 </span>
                 {i < process.length - 1 && (

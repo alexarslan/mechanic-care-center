@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { ShopConfig } from "@/lib/site";
 
 export default function PresetSwitcher({
@@ -22,9 +23,13 @@ export default function PresetSwitcher({
             Demo presets — one codebase
           </p>
           {shops.map((option) => (
-            <a
+            <Link
               key={option.id}
-              href={variant ? `/stitch/${variant}/${option.id}` : `/shop/${option.id}`}
+              href={
+                variant
+                  ? `/stitch/${variant}/${option.id}/`
+                  : `/shop/${option.id}/`
+              }
               className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted ${
                 option.id === shop.id ? "bg-muted/60 font-semibold" : ""
               }`}
@@ -40,7 +45,7 @@ export default function PresetSwitcher({
                   {option.brands.slice(0, 3).join(" · ")} …
                 </span>
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       )}

@@ -13,26 +13,13 @@ export default function Hero({ shop = defaultShop }: { shop?: ShopConfig }) {
     <section id="top" className="relative overflow-hidden pb-8 pt-28 sm:pt-32">
       <div className="pointer-events-none absolute inset-0">
         <Image
-          src={assetPath("/images/bmw-open-road-poster.jpg")}
+          src={assetPath("/images/bmw-open-road-poster.webp")}
           alt=""
           fill
-          priority
+          preload
           sizes="100vw"
-          className="object-cover opacity-40 motion-safe:hidden"
+          className="object-cover opacity-40"
         />
-        <video
-          aria-hidden="true"
-          autoPlay
-          className="absolute inset-0 h-full w-full object-cover opacity-40 motion-reduce:hidden"
-          loop
-          muted
-          playsInline
-          poster={assetPath("/images/bmw-open-road-poster.jpg")}
-          preload="metadata"
-          tabIndex={-1}
-        >
-          <source src={assetPath("/videos/bmw-open-road.mp4")} type="video/mp4" />
-        </video>
         <div className="absolute inset-0 bg-gradient-to-b from-background/35 via-background/50 to-background" />
       </div>
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-60" />

@@ -18,9 +18,9 @@ export default function Footer({ shop = defaultShop }: { shop?: ShopConfig }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Services
-            </h4>
+            </h3>
             <ul className="mt-4 space-y-2 text-sm">
               {shop.services.map((s) => (
                 <li key={s.slug}>
@@ -33,9 +33,9 @@ export default function Footer({ shop = defaultShop }: { shop?: ShopConfig }) {
           </div>
 
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               Service Area
-            </h4>
+            </h3>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
                 <a href="#book" className="transition-colors hover:text-foreground">

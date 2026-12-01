@@ -23,7 +23,7 @@ export default function Why({ shop = defaultShop }: { shop?: ShopConfig }) {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">
               {shop.why.label}
             </p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -33,24 +33,27 @@ export default function Why({ shop = defaultShop }: { shop?: ShopConfig }) {
 
             <dl className="mt-10 grid gap-6 sm:grid-cols-2">
               {values.map((v) => (
-                <div key={v.title} className="flex gap-4">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-background">
-                    <svg
-                      className="h-5 w-5 text-primary"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                <div key={v.title}>
+                  <dt className="flex items-center gap-4 text-sm font-semibold">
+                    <span
+                      aria-hidden="true"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-border bg-background"
                     >
-                      {v.icon}
-                    </svg>
-                  </span>
-                  <div>
-                    <dt className="text-sm font-semibold">{v.title}</dt>
-                    <dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{v.body}</dd>
-                  </div>
+                      <svg
+                        className="h-5 w-5 text-primary"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        {v.icon}
+                      </svg>
+                    </span>
+                    {v.title}
+                  </dt>
+                  <dd className="ml-14 mt-1 text-sm leading-relaxed text-muted-foreground">{v.body}</dd>
                 </div>
               ))}
             </dl>
@@ -69,7 +72,7 @@ export default function Why({ shop = defaultShop }: { shop?: ShopConfig }) {
                 <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
               </div>
               <div className="relative p-8 pt-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">
                   {shop.why.cardLabel}
                 </p>
                 <p className="mt-3 text-lg font-medium leading-relaxed">

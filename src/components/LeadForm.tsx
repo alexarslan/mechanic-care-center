@@ -79,7 +79,7 @@ export default function LeadForm({ shop = defaultShop }: { shop?: ShopConfig }) 
 
       <div className="mt-4">
         <label htmlFor="message" className="mb-1.5 block text-xs font-medium text-muted-foreground">
-          Anything we should know? <span className="text-muted-foreground/60">(optional)</span>
+          Anything we should know? <span className="text-muted-foreground">(optional)</span>
         </label>
         <textarea
           id="message"
@@ -120,7 +120,7 @@ function Field({
     <div>
       <label htmlFor={name} className="mb-1.5 block text-xs font-medium text-muted-foreground">
         {label}
-        {required && <span className="text-primary"> *</span>}
+        {required && <span className="text-primary-readable"> *</span>}
       </label>
       <input
         id={name}

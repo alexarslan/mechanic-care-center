@@ -5,7 +5,7 @@ export default function FAQ({ shop = defaultShop }: { shop?: ShopConfig }) {
     <section id="faq" className="border-t border-border py-24 sm:py-28">
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">FAQ</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">FAQ</p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
             {shop.faqHeading}
           </h2>

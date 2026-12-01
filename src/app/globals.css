@@ -6,7 +6,7 @@
   font-style: normal;
   font-weight: 100 700;
   font-display: swap;
-  src: url("https://fonts.gstatic.com/s/materialsymbolsoutlined/v387/kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1USv9ls.woff2")
+  src: url("https://fonts.gstatic.com/l/font?kit=kJEhBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oFsL7HLI5fGngqMogWKQ4h9UPXPrE2ASHyGUZqQTn35PgX7qseSdZlGfy9_JHGtRO6FpGR498Vl5jhTypyMEMvtjl8zJZ5q4ZE0J5uISzcHLVuU5fsN9Ap6mTXtQLHf4n1pdjZT5pyqQ&skey=b8dc2088854b122f&v=v387")
     format("woff2");
 }
 
@@ -39,6 +39,16 @@
   --grid-line: rgba(0, 0, 0, 0.05);
 }
 
+[data-shop] {
+  --primary-readable: #ff5264;
+  --primary-readable: color-mix(in srgb, var(--primary) 50%, white);
+}
+
+[data-theme="light"] [data-shop] {
+  --primary-readable: #b00014;
+  --primary-readable: color-mix(in srgb, var(--primary) 75%, black);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -48,6 +58,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-primary: var(--primary);
+  --color-primary-readable: var(--primary-readable);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --font-sans: var(--font-geist-sans);

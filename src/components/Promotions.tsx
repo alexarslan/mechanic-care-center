@@ -8,7 +8,7 @@ export default function Promotions() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary-readable">
               Promotions
             </p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -58,8 +58,8 @@ export default function Promotions() {
 
                 <a
                   href="#book"
-                  className="mt-5 inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold text-white transition-transform hover:scale-[1.02]"
-                  style={{ background: promotion.tone }}
+                  className="mt-5 inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-sm font-bold transition-transform hover:scale-[1.02]"
+                  style={{ background: promotion.tone, color: promotion.foreground }}
                 >
                   <span className="material-symbols-outlined text-base" aria-hidden="true">
                     shield
