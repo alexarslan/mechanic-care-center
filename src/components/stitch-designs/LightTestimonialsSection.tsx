@@ -1,10 +1,12 @@
-export default function LightTestimonialsSection() {
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
+export default function LightTestimonialsSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface py-space-xl"} id={"local-roads"}>
       <div className={"max-w-7xl mx-auto px-margin"}>
         <div className={"flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl"}>
           <div>
-            <p className={"font-label-sm text-label-sm uppercase tracking-wider text-primary mb-space-xs"}>03 / Boston-area Driving</p>
+            <p className={"font-label-sm text-label-sm uppercase tracking-wider text-primary mb-space-xs"}>03 / {c.areaAdj} Driving</p>
             <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>Local conditions to plan for</h2>
           </div>
           <p className={"font-body-sm text-body-sm text-on-surface-variant max-w-md"}>New England weather and city streets can affect maintenance needs throughout the year.</p>

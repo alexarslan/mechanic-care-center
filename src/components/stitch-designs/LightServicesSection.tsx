@@ -1,11 +1,13 @@
-export default function LightServicesSection() {
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
+export default function LightServicesSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface py-space-xl"} id={"services"}>
       <div className={"max-w-7xl mx-auto px-margin"}>
         <div className={"flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl"}>
           <div>
             <p className={"font-label-sm text-label-sm uppercase tracking-wider text-primary mb-space-xs"}>01 / Local Service</p>
-            <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>German Car Maintenance for New England</h2>
+            <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>{c.headline}</h2>
           </div>
           <p className={"font-body-md text-body-md text-on-surface-variant max-w-md"}>Start with your vehicle&apos;s maintenance schedule, the work it needs, and how Boston-area driving affects it.</p>
         </div>

@@ -1,3 +1,4 @@
+import { defaultShop, type ShopConfig } from "@/lib/site";
 import CenteredHeroSection from "./CenteredHeroSection";
 import CenteredTrustStrip from "./CenteredTrustStrip";
 import CenteredServicesSection from "./CenteredServicesSection";
@@ -6,20 +7,20 @@ import CenteredTestimonialsSection from "./CenteredTestimonialsSection";
 import CenteredContactSection from "./CenteredContactSection";
 import CenteredFooter from "./CenteredFooter";
 
-export default function CenteredLanding() {
+export default function CenteredLanding({ shop = defaultShop }: { shop?: ShopConfig }) {
   return (
     <>
       <main className="w-full">
         <div className="flex w-full flex-col">
-          <CenteredHeroSection />
+          <CenteredHeroSection shop={shop} />
           <CenteredTrustStrip />
-          <CenteredServicesSection />
-          <CenteredWhySection />
-          <CenteredTestimonialsSection />
-          <CenteredContactSection />
+          <CenteredServicesSection shop={shop} />
+          <CenteredWhySection shop={shop} />
+          <CenteredTestimonialsSection shop={shop} />
+          <CenteredContactSection shop={shop} />
         </div>
       </main>
-      <CenteredFooter />
+      <CenteredFooter shop={shop} />
     </>
   );
 }

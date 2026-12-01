@@ -1,12 +1,14 @@
 import Image from "next/image";
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
 
-export default function EditorialServicesSection() {
+export default function EditorialServicesSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface py-24 lg:py-32"} id={"services"}>
       <div className={"max-w-7xl mx-auto px-6 lg:px-12"}>
         <div className={"max-w-2xl mb-20"}>
           <span className={"font-label text-xs uppercase tracking-[0.2em] text-primary font-semibold block mb-3"}>01 / Local Service</span>
-          <h2 className={"font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-on-surface leading-tight mb-5"}>Maintenance for Boston&apos;s German Cars.</h2>
+          <h2 className={"font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-on-surface leading-tight mb-5"}>{c.headline}</h2>
           <p className={"font-body text-base text-on-surface-variant leading-relaxed"}>Start with your vehicle&apos;s maintenance schedule and condition, then consider winter salt, cold starts, and the roads it travels.</p>
         </div>
         <div className={"space-y-24 lg:space-y-32"}>

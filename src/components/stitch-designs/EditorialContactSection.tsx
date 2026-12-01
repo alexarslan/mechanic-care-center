@@ -1,8 +1,10 @@
 "use client";
 import { useState, type FormEvent } from "react";
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
 import BostonAreaMap from "./BostonAreaMap";
 
-export default function EditorialContactSection() {
+export default function EditorialContactSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   const [submitted, setSubmitted] = useState(false);
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -23,7 +25,7 @@ export default function EditorialContactSection() {
                 <div> <label className={"block font-label text-xs uppercase tracking-wider text-on-surface-variant font-semibold mb-2"} htmlFor={"owner-email"}>Email Address</label> <input className={"w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-sm focus:outline-none focus:bg-surface-container-lowest transition-colors"} id={"owner-email"} placeholder={"you@example.com"} required type={"email"} /> </div>
               </div>
               <div className={"grid grid-cols-1 sm:grid-cols-2 gap-6"}>
-                <div> <label className={"block font-label text-xs uppercase tracking-wider text-on-surface-variant font-semibold mb-2"} htmlFor={"vehicle-model"}>Year, Make &amp; Model</label> <input className={"w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-sm focus:outline-none focus:bg-surface-container-lowest transition-colors"} id={"vehicle-model"} placeholder={"e.g. 2020 BMW 330i"} required type={"text"} /> </div>
+                <div> <label className={"block font-label text-xs uppercase tracking-wider text-on-surface-variant font-semibold mb-2"} htmlFor={"vehicle-model"}>Year, Make &amp; Model</label> <input className={"w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-sm focus:outline-none focus:bg-surface-container-lowest transition-colors"} id={"vehicle-model"} placeholder={c.vehiclePlaceholder} required type={"text"} /> </div>
                 <div> <label className={"block font-label text-xs uppercase tracking-wider text-on-surface-variant font-semibold mb-2"} htmlFor={"service-type"}>Primary Service</label> <select className={"w-full px-4 py-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus:bg-surface-container-lowest transition-colors"} id={"service-type"}>
                   <option value={"oil"}>Oil &amp; Filter Service</option>
                   <option value={"brakes"}>Brake Inspection or Repair</option>
@@ -38,11 +40,11 @@ export default function EditorialContactSection() {
           <div className={"lg:col-span-5 flex flex-col gap-8"}>
             <div className={"bg-surface-container-lowest p-8 rounded-xl shadow-md"}>
               <span className={"font-label text-xs uppercase tracking-[0.2em] text-tertiary font-semibold block mb-3"}>Workshop Location</span>
-              <h3 className={"font-headline text-2xl font-bold text-on-surface mb-6"}>Boston &amp; Greater Boston</h3>
-              <BostonAreaMap className={"w-full h-56 rounded-lg mb-6 shadow-sm"} />
+              <h3 className={"font-headline text-2xl font-bold text-on-surface mb-6"}>{c.areaLabel}</h3>
+              <BostonAreaMap shop={shop} className={"w-full h-56 rounded-lg mb-6 shadow-sm"} />
               <div className={"space-y-4 text-sm text-on-surface-variant"}>
-                <div className={"flex items-start gap-3"}> <span className={"material-symbols-outlined text-primary text-[20px] shrink-0"}>location_on</span> <span>Boston · Cambridge · Somerville</span> </div>
-                <div className={"flex items-start gap-3"}> <span className={"material-symbols-outlined text-primary text-[20px] shrink-0"}>directions_car</span> <span>Brookline · Newton · Quincy</span> </div>
+                <div className={"flex items-start gap-3"}> <span className={"material-symbols-outlined text-primary text-[20px] shrink-0"}>location_on</span> <span>{c.citiesA}</span> </div>
+                <div className={"flex items-start gap-3"}> <span className={"material-symbols-outlined text-primary text-[20px] shrink-0"}>directions_car</span> <span>{c.citiesB}</span> </div>
                 <div className={"flex items-start gap-3"}> <span className={"material-symbols-outlined text-primary text-[20px] shrink-0"}>ac_unit</span> <span>Road salt · potholes · cold starts</span> </div>
               </div>
             </div>

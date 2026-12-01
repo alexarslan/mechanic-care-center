@@ -1,11 +1,13 @@
-export default function DarkServicesSection() {
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
+export default function DarkServicesSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full py-20 lg:py-28"} id={"services"}>
       <div className={"max-w-[1440px] mx-auto px-margin flex flex-col gap-space-xl"}>
         <div className={"flex flex-col md:flex-row md:items-end justify-between gap-space-md"}>
           <div className={"flex flex-col gap-space-sm max-w-2xl"}>
             <span className={"font-label-sm text-label-sm uppercase text-primary tracking-widest"}>01 / Core Capabilities</span>
-            <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>German Car Service for Boston &amp; Greater Boston</h2>
+            <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>{c.headline}</h2>
           </div>
           <p className={"font-body-md text-body-md text-secondary max-w-md"}>Maintenance and repair shaped around your vehicle&apos;s needs and the road salt, potholes, and cold starts common in New England.</p>
         </div>

@@ -1,4 +1,6 @@
-export default function EditorialTrustStrip() {
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
+export default function EditorialTrustStrip({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface-container-low py-10"}>
       <div className={"max-w-7xl mx-auto px-6 lg:px-12"}>
@@ -6,15 +8,15 @@ export default function EditorialTrustStrip() {
           <div className={"flex items-center gap-4"}>
             <div className={"w-11 h-11 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-center text-tertiary shrink-0"}> <span className={"material-symbols-outlined text-[22px]"}>location_on</span> </div>
               <div className={"min-w-0 break-words"}>
-                <p className={"font-headline text-base font-bold text-on-surface sm:text-xl"}>Boston &amp; Greater Boston</p>
+                <p className={"font-headline text-base font-bold text-on-surface sm:text-xl"}>{c.areaLabel}</p>
                 <p className={"font-label text-[10px] uppercase tracking-[0.08em] text-on-surface-variant sm:text-xs sm:tracking-wider"}>Regional service area</p>
             </div>
           </div>
           <div className={"flex items-center gap-4"}>
             <div className={"w-11 h-11 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-center text-primary shrink-0"}> <span className={"material-symbols-outlined text-[22px]"}>directions_car</span> </div>
               <div className={"min-w-0 break-words"}>
-                <p className={"font-headline text-base font-bold text-on-surface sm:text-xl"}>German Marques</p>
-                <p className={"font-label text-[10px] uppercase tracking-[0.08em] text-on-surface-variant sm:text-xs sm:tracking-wider"}>BMW, Mercedes-Benz &amp; more</p>
+                <p className={"font-headline text-base font-bold text-on-surface sm:text-xl"}>{c.brandWord} Marques</p>
+                <p className={"font-label text-[10px] uppercase tracking-[0.08em] text-on-surface-variant sm:text-xs sm:tracking-wider"}>{c.brandLineMore}</p>
             </div>
           </div>
           <div className={"flex items-center gap-4"}>

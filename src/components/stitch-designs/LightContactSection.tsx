@@ -1,8 +1,10 @@
 "use client";
 import { useState, type FormEvent } from "react";
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
 import BostonAreaMap from "./BostonAreaMap";
 
-export default function LightContactSection() {
+export default function LightContactSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   const [submitted, setSubmitted] = useState(false);
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -16,22 +18,22 @@ export default function LightContactSection() {
           <div className={"w-full lg:w-5/12 flex flex-col justify-between bg-surface-container-lowest rounded-xl p-space-lg shadow-sm"}>
             <div>
               <p className={"font-label-sm text-label-sm uppercase tracking-wider text-primary mb-space-xs"}>04 / Service Area</p>
-              <h2 className={"font-headline-md text-headline-md text-on-surface mb-space-md"}>Boston &amp; Greater Boston</h2>
-              <BostonAreaMap className={"w-full h-64 rounded-xl mb-space-lg"} />
+              <h2 className={"font-headline-md text-headline-md text-on-surface mb-space-md"}>{c.areaLabel}</h2>
+              <BostonAreaMap shop={shop} className={"w-full h-64 rounded-xl mb-space-lg"} />
             </div>
             <div className={"flex flex-col gap-space-md"}>
               <div className={"flex items-start gap-space-sm"}>
                 <span className={"material-symbols-outlined text-primary"}>location_on</span>
                 <div>
-                  <p className={"font-label-lg text-label-lg text-on-surface"}>Boston, Massachusetts</p>
-                  <p className={"font-body-sm text-body-sm text-on-surface-variant"}>Serving nearby Greater Boston communities</p>
+                  <p className={"font-label-lg text-label-lg text-on-surface"}>{c.cityState}</p>
+                  <p className={"font-body-sm text-body-sm text-on-surface-variant"}>Serving nearby {c.areaShort} communities</p>
                 </div>
               </div>
               <div className={"flex items-start gap-space-sm"}>
                 <span className={"material-symbols-outlined text-primary"}>call</span>
                 <div>
-                  <p className={"font-label-lg text-label-lg text-on-surface"}>Boston · Cambridge · Somerville</p>
-                  <p className={"font-body-sm text-body-sm text-on-surface-variant"}>Brookline · Newton · Quincy</p>
+                  <p className={"font-label-lg text-label-lg text-on-surface"}>{c.citiesA}</p>
+                  <p className={"font-body-sm text-body-sm text-on-surface-variant"}>{c.citiesB}</p>
                 </div>
               </div>
               <div className={"flex items-start gap-space-sm"}>
@@ -53,7 +55,7 @@ export default function LightContactSection() {
                 <div className={"flex flex-col gap-space-xs"}> <label className={"font-label-lg text-label-lg text-on-surface"} htmlFor={"clientEmail"}>Email</label> <input className={"h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"} id={"clientEmail"} placeholder={"you@example.com"} required type={"email"} /> </div>
               </div>
               <div className={"grid grid-cols-1 md:grid-cols-2 gap-space-md"}>
-                <div className={"flex flex-col gap-space-xs"}> <label className={"font-label-lg text-label-lg text-on-surface"} htmlFor={"vehicleModel"}>Vehicle Make / Model</label> <input className={"h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"} id={"vehicleModel"} placeholder={"e.g., 2020 BMW 330i"} required type={"text"} /> </div>
+                <div className={"flex flex-col gap-space-xs"}> <label className={"font-label-lg text-label-lg text-on-surface"} htmlFor={"vehicleModel"}>Vehicle Make / Model</label> <input className={"h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"} id={"vehicleModel"} placeholder={c.vehiclePlaceholder} required type={"text"} /> </div>
                 <div className={"flex flex-col gap-space-xs"}> <label className={"font-label-lg text-label-lg text-on-surface"} htmlFor={"serviceNeeded"}>Service Needed</label> <select className={"h-11 px-space-md rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"} id={"serviceNeeded"}>
                   <option value={"oil"}>Oil &amp; Filter Service</option>
                   <option value={"brakes"}>Brake Inspection or Repair</option>

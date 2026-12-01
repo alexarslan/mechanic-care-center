@@ -1,14 +1,16 @@
 import Image from "next/image";
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
 
-export default function EditorialWhySection() {
+export default function EditorialWhySection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface-container-low py-24 lg:py-32"} id={"why"}>
       <div className={"max-w-7xl mx-auto px-6 lg:px-12"}>
         <div className={"grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"}>
           <div className={"lg:col-span-5"}>
             <span className={"font-label text-xs uppercase tracking-[0.2em] text-primary font-semibold block mb-3"}>02 / Local Perspective</span>
-            <h2 className={"font-headline text-3xl sm:text-4xl font-bold text-on-surface leading-tight mb-6"}>Independent Service for Boston&apos;s German Cars.</h2>
-            <p className={"font-body text-base text-on-surface-variant leading-relaxed mb-6"}>Boston-area driving brings dense traffic, rough pavement, road salt, and sharp seasonal temperature changes.</p>
+            <h2 className={"font-headline text-3xl sm:text-4xl font-bold text-on-surface leading-tight mb-6"}>{c.headline}</h2>
+            <p className={"font-body text-base text-on-surface-variant leading-relaxed mb-6"}>{c.city}-area driving brings dense traffic, rough pavement, road salt, and sharp seasonal temperature changes.</p>
             <p className={"font-body text-base text-on-surface-variant leading-relaxed mb-8"}>A thoughtful service plan starts with the vehicle&apos;s own schedule and condition, then considers how it is driven through New England&apos;s seasons.</p>
             <div className={"grid grid-cols-2 gap-6 pt-4"}>
               <div className={"bg-surface-container-lowest p-5 rounded-xl shadow-sm"}>

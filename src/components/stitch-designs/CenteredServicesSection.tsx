@@ -1,12 +1,15 @@
 "use client";
 
-export default function CenteredServicesSection() {
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
+
+export default function CenteredServicesSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full scroll-mt-24 bg-surface py-24 lg:py-32"} id={"services"}>
       <div className={"max-w-7xl mx-auto px-6 lg:px-12"}>
         <div className={"max-w-2xl mx-auto text-center mb-16"}>
-          <span className={"font-label text-xs uppercase tracking-[0.2em] text-tertiary font-semibold block mb-3"}>01 / Boston-area Service</span>
-          <h2 className={"font-headline text-3xl sm:text-4xl font-bold text-on-surface tracking-tight mb-4"}>German Car Maintenance for New England</h2>
+          <span className={"font-label text-xs uppercase tracking-[0.2em] text-tertiary font-semibold block mb-3"}>01 / {c.areaAdj} Service</span>
+          <h2 className={"font-headline text-3xl sm:text-4xl font-bold text-on-surface tracking-tight mb-4"}>{c.headline}</h2>
           <p className={"font-body text-on-surface-variant leading-relaxed"}>Recommendations start with your exact model and its condition, with local road salt, potholes, and cold starts in mind.</p>
         </div>
         <div className={"grid grid-cols-1 md:grid-cols-3 gap-8"}>

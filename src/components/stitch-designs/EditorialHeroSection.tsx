@@ -1,14 +1,16 @@
 import Image from "next/image";
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
 
-export default function EditorialHeroSection() {
+export default function EditorialHeroSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className="relative w-full overflow-hidden bg-surface">
       <div className={"max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24"}>
         <div className={"grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center"}>
           <div className={"lg:col-span-6 flex flex-col items-start"}>
-            <div className={"inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-low mb-8"}> <span className={"w-2 h-2 rounded-full bg-tertiary"}></span> <span className={"font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-semibold"}>Boston &amp; Greater Boston · German Marques</span> </div>
+            <div className={"inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface-container-low mb-8"}> <span className={"w-2 h-2 rounded-full bg-tertiary"}></span> <span className={"font-label text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-semibold"}>{c.areaLabel} · German Marques</span> </div>
             <h1 className={"font-headline text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-on-surface leading-[1.08] mb-6"}>German Auto Care, Made for Boston Roads.</h1>
-            <p className={"font-body text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-xl mb-10"}>Maintenance and diagnostics for BMW, Mercedes-Benz, Porsche, Audi, VW, and MINI—with seasonal attention to road salt, potholes, and cold starts.</p>
+            <p className={"font-body text-base sm:text-lg text-on-surface-variant leading-relaxed max-w-xl mb-10"}>{c.heroSub}</p>
             <div className={"flex flex-wrap items-center gap-5"}> <a className={"inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg bg-gradient-to-r from-primary to-primary-container text-on-primary font-body text-sm font-medium shadow-md hover:opacity-95 transition-all"} href={"#contact-quote"}> <span>Get a Quote</span> <span className={"material-symbols-outlined text-[18px]"}>arrow_forward</span> </a> <a className={"inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-surface-container-high text-primary font-body text-sm font-medium hover:bg-surface-container-highest transition-colors"} href={"#services"}> <span>Explore Services</span> </a> </div>
           </div>
           <div className={"lg:col-span-6 relative"}>

@@ -6,9 +6,11 @@ import type { ShopConfig } from "@/lib/site";
 export default function PresetSwitcher({
   shop,
   shops,
+  variant,
 }: {
   shop: ShopConfig;
   shops: ShopConfig[];
+  variant?: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -22,7 +24,7 @@ export default function PresetSwitcher({
           {shops.map((option) => (
             <a
               key={option.id}
-              href={`/shop/${option.id}`}
+              href={variant ? `/stitch/${variant}/${option.id}` : `/shop/${option.id}`}
               className={`flex items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted ${
                 option.id === shop.id ? "bg-muted/60 font-semibold" : ""
               }`}

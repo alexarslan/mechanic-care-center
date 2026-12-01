@@ -1,6 +1,8 @@
 import Image from "next/image";
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
 
-export default function LightWhySection() {
+export default function LightWhySection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface-container-low py-space-xl"} id={"why"}>
       <div className={"max-w-7xl mx-auto px-margin"}>
@@ -10,8 +12,8 @@ export default function LightWhySection() {
           </div>
           <div className={"w-full lg:w-6/12 flex flex-col items-start"}>
             <p className={"font-label-sm text-label-sm uppercase tracking-wider text-primary mb-space-xs"}>02 / Local Perspective</p>
-            <h2 className={"font-headline-lg text-headline-lg text-on-surface mb-space-md"}>Independent Service, Informed by Boston Driving</h2>
-            <p className={"font-body-md text-body-md text-on-surface-variant mb-space-md"}>Boston-area vehicles see stop-and-go traffic, rough pavement, road salt, and sharp seasonal temperature changes.</p>
+            <h2 className={"font-headline-lg text-headline-lg text-on-surface mb-space-md"}>{c.headline}</h2>
+            <p className={"font-body-md text-body-md text-on-surface-variant mb-space-md"}>{c.city}-area vehicles see stop-and-go traffic, rough pavement, road salt, and sharp seasonal temperature changes.</p>
             <p className={"font-body-md text-body-md text-on-surface-variant mb-space-lg"}>A useful service plan starts with the exact vehicle and its history, then considers the conditions it faces—from cold starts in winter to pothole season in spring.</p>
             <div className={"grid grid-cols-2 gap-gutter w-full"}>
               <div className={"bg-surface-container-lowest rounded-xl p-space-md shadow-sm"}>

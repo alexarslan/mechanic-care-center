@@ -1,4 +1,6 @@
-export default function EditorialTestimonialsSection() {
+import { defaultShop, stitchCopy, type ShopConfig } from "@/lib/site";
+export default function EditorialTestimonialsSection({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const c = stitchCopy(shop);
   return (
 <section className={"w-full bg-surface py-24 lg:py-32"} id={"local-roads"}>
       <div className={"max-w-7xl mx-auto px-6 lg:px-12"}>
@@ -18,7 +20,7 @@ export default function EditorialTestimonialsSection() {
             </div>
             <div>
               <p className={"font-body text-sm font-semibold text-on-surface"}>Seasonal check</p>
-              <p className={"font-label text-xs uppercase tracking-wider text-on-surface-variant"}>Boston winter driving</p>
+              <p className={"font-label text-xs uppercase tracking-wider text-on-surface-variant"}>{c.localDriving}</p>
             </div>
           </article>
           <article className={"bg-surface-container-low p-8 rounded-xl shadow-sm flex flex-col justify-between"}>
@@ -40,7 +42,7 @@ export default function EditorialTestimonialsSection() {
             </div>
             <div>
               <p className={"font-body text-sm font-semibold text-on-surface"}>Everyday driving</p>
-              <p className={"font-label text-xs uppercase tracking-wider text-on-surface-variant"}>Boston-area commutes</p>
+              <p className={"font-label text-xs uppercase tracking-wider text-on-surface-variant"}>{c.areaAdj} commutes</p>
             </div>
           </article>
         </div>

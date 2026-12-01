@@ -615,3 +615,95 @@ export const faqs = sharedFaqs(defaultShop.brands.join(", "));
 export function faqsFor(shop: ShopConfig) {
   return sharedFaqs(shop.brands.join(", "));
 }
+
+export type StitchCopy = {
+  name: string;
+  headline: string;
+  heroSub: string;
+  intro: string;
+  areaLabel: string;
+  areaShort: string;
+  areaAdj: string;
+  citiesA: string;
+  citiesB: string;
+  cityState: string;
+  city: string;
+  brandWord: string;
+  brandLineFull: string;
+  brandLineMore: string;
+  brandLineDots: string;
+  vehiclePlaceholder: string;
+  localDriving: string;
+  mapBbox: string;
+  mapTitle: string;
+};
+
+const stitchRegions: Record<string, StitchCopy> = {
+  european: {
+    name: "Apex German Auto Care",
+    headline: "German Auto Care for Boston Roads.",
+    heroSub: "Maintenance and diagnostics for BMW, Mercedes-Benz, Porsche, Audi, VW, and MINI—with seasonal attention to road salt, potholes, and cold starts.",
+    intro: "German auto service for Boston and Greater Boston, with seasonal considerations for road salt, potholes, and cold starts.",
+    areaLabel: "Boston & Greater Boston",
+    areaShort: "Greater Boston",
+    areaAdj: "Boston-area",
+    citiesA: "Boston · Cambridge · Somerville",
+    citiesB: "Brookline · Newton · Quincy",
+    cityState: "Boston, Massachusetts",
+    city: "Boston",
+    brandWord: "German",
+    brandLineFull: "BMW, Mercedes-Benz, Porsche, Audi, VW, and MINI",
+    brandLineMore: "BMW, Mercedes-Benz, Audi & more",
+    brandLineDots: "BMW · Mercedes · Audi · Porsche",
+    vehiclePlaceholder: "e.g., 2020 BMW 330i",
+    localDriving: "Boston winter driving",
+    mapBbox: "-71.10%2C42.32%2C-71.05%2C42.36",
+    mapTitle: "Map of Boston's South End and nearby Greater Boston neighborhoods",
+  },
+  trust: {
+    name: "Beacon Corner Auto",
+    headline: "Honest Auto Care for Riverside Families.",
+    heroSub: "Full-service repair and maintenance for Toyota, Honda, Subaru, Ford, Chevrolet, and Jeep—with photo-documented estimates before any work begins.",
+    intro: "Family-run service for Riverside and the Maple Valley, with photos and your approval before every repair.",
+    areaLabel: "Riverside & Maple Valley",
+    areaShort: "Riverside",
+    areaAdj: "Riverside-area",
+    citiesA: "Riverside · Maple Valley · Cedar Hill",
+    citiesB: "Lakeview · Fairmont",
+    cityState: "Riverside, Massachusetts",
+    city: "Riverside",
+    brandWord: "Everyday",
+    brandLineFull: "Toyota, Honda, Subaru, Ford, Chevrolet, and Jeep",
+    brandLineMore: "Toyota, Honda, Subaru & more",
+    brandLineDots: "Toyota · Honda · Subaru · Jeep",
+    vehiclePlaceholder: "e.g., 2021 Toyota RAV4",
+    localDriving: "Riverside winter driving",
+    mapBbox: "-71.27%2C42.29%2C-71.20%2C42.36",
+    mapTitle: "Map of the Riverside service area and nearby communities",
+  },
+  performance: {
+    name: "Torque District",
+    headline: "Performance Service for Boston Roads.",
+    heroSub: "Track-informed maintenance and repair for BMW, Mercedes-AMG, Audi, Porsche, Ford, and Subaru—with documented specs and dyno-verified results.",
+    intro: "Performance service and tuning for Greater Boston, with documented specs on every job from baseline to handback.",
+    areaLabel: "Boston & Greater Boston",
+    areaShort: "Greater Boston",
+    areaAdj: "Boston-area",
+    citiesA: "Boston · Somerville · Watertown",
+    citiesB: "Medford · Waltham",
+    cityState: "Boston, Massachusetts",
+    city: "Boston",
+    brandWord: "Performance",
+    brandLineFull: "BMW, Mercedes-AMG, Audi, Porsche, Ford, and Subaru",
+    brandLineMore: "BMW, Mercedes-AMG, Audi & more",
+    brandLineDots: "BMW · AMG · Audi · Porsche",
+    vehiclePlaceholder: "e.g., 2022 Audi S4",
+    localDriving: "Boston performance driving",
+    mapBbox: "-71.12%2C42.37%2C-71.02%2C42.41",
+    mapTitle: "Map of Boston and nearby Greater Boston performance service area",
+  },
+};
+
+export function stitchCopy(shop: ShopConfig): StitchCopy {
+  return stitchRegions[shop.id] ?? stitchRegions.european;
+}
