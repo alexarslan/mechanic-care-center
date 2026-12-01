@@ -8,13 +8,13 @@ export default function Footer() {
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5">
               <span className="grid h-9 w-9 place-items-center rounded-md bg-primary text-sm font-black text-white">
-                A
+                G
               </span>
               <span className="text-sm font-semibold tracking-tight">{site.name}</span>
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              {site.tagline}. Factory-trained techs, upfront pricing, and a 24-month labor
-              warranty on every job.
+              {site.tagline}. Seasonal service considerations for winter road salt, potholes,
+              and the changing temperatures of New England.
             </p>
           </div>
 
@@ -23,7 +23,14 @@ export default function Footer() {
               Services
             </h4>
             <ul className="mt-4 space-y-2 text-sm">
-              {["Oil Change", "Brake Jobs", "Tune-Ups", "Diagnostics", "Maintenance"].map((s) => (
+              {[
+                "Turbo Oil & Filter Service",
+                "Brake Pads, Rotors & Sensors",
+                "Ignition & Intake",
+                "Factory Diagnostics",
+                "Factory-Interval Maintenance",
+                "Suspension & Alignment",
+              ].map((s) => (
                 <li key={s}>
                   <a href="#services" className="text-muted-foreground transition-colors hover:text-foreground">
                     {s}
@@ -35,21 +42,16 @@ export default function Footer() {
 
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Contact
+              Service Area
             </h4>
             <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href={site.phoneHref} className="transition-colors hover:text-foreground">
-                  {site.phone}
+                <a href="#book" className="transition-colors hover:text-foreground">
+                  {site.serviceArea}
                 </a>
               </li>
-              <li>
-                <a href={`mailto:${site.email}`} className="transition-colors hover:text-foreground">
-                  {site.email}
-                </a>
-              </li>
-              <li>{site.address}</li>
-              <li>{site.city}</li>
+              <li>{site.nearbyCommunities}</li>
+              <li>Confirm service availability with your local shop.</li>
             </ul>
           </div>
         </div>
@@ -59,8 +61,8 @@ export default function Footer() {
             © {site.year} {site.name}. All rights reserved.
           </p>
           <div className="flex gap-5 text-xs text-muted-foreground">
-            <a href="#top" className="transition-colors hover:text-foreground">Privacy</a>
-            <a href="#top" className="transition-colors hover:text-foreground">Terms</a>
+            <a href="#why" className="transition-colors hover:text-foreground">About</a>
+            <a href="#promotions" className="transition-colors hover:text-foreground">Promotions</a>
             <a href="#top" className="transition-colors hover:text-foreground">Back to top</a>
           </div>
         </div>

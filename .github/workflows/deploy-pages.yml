@@ -28,6 +28,7 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /mechanic-care-center
+          BRANDFETCH_API_CLIENT_ID: ${{ vars.BRANDFETCH_API_CLIENT_ID }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out

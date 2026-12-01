@@ -6,13 +6,13 @@ export default function Process() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            How it works
+            A clear service process
           </p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Service without the runaround.
+            Know what your car needs before work begins.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Three steps from &ldquo;my car is making a noise&rdquo; to back on the road.
+            A straightforward way to discuss a repair, from the first symptom to an estimate.
           </p>
         </div>
 

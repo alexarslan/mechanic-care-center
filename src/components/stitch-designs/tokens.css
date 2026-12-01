@@ -710,3 +710,31 @@ html[data-theme="dark"] .stitch-design[data-variant="centered"] {
   --stitch-color-primary-fixed: #d9e2ff;
   --stitch-color-tertiary: #6d5e00;
 }
+
+.stitch-design {
+  --stitch-font-display-lg: var(--font-inter), sans-serif;
+  --stitch-font-display-lg-mobile: var(--font-inter), sans-serif;
+  --stitch-font-label-lg: var(--font-inter), sans-serif;
+  --stitch-font-label-md: var(--font-inter), sans-serif;
+  --stitch-font-body-sm: var(--font-inter), sans-serif;
+  --stitch-font-body-lg: var(--font-inter), sans-serif;
+  --stitch-font-body-md: var(--font-inter), sans-serif;
+  --stitch-font-headline-lg-mobile: var(--font-inter), sans-serif;
+  --stitch-font-headline-sm: var(--font-inter), sans-serif;
+  --stitch-font-label-sm: var(--font-inter), sans-serif;
+  --stitch-font-headline-md: var(--font-inter), sans-serif;
+  --stitch-font-headline-lg: var(--font-inter), sans-serif;
+  --stitch-font-title-lg: var(--font-inter), sans-serif;
+  --stitch-font-title-md: var(--font-inter), sans-serif;
+  --stitch-font-headline: var(--font-inter), sans-serif;
+  --stitch-font-display: var(--font-inter), sans-serif;
+  --stitch-font-body: var(--font-inter), sans-serif;
+  --stitch-font-label: var(--font-inter), sans-serif;
+}
+
+.stitch-design[data-variant="editorial"],
+.stitch-design[data-variant="centered"] {
+  --stitch-font-headline: var(--font-noto-serif), serif;
+  --stitch-font-display: var(--font-noto-serif), serif;
+  --stitch-font-label: var(--font-public-sans), sans-serif;
+}

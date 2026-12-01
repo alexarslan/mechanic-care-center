@@ -16,14 +16,15 @@ export default function BrandShowcase() {
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              The garage
+              German marques
             </p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-              Where German cars get the care they were built for.
+              German marques for Boston&apos;s South End roads and Greater Boston commutes.
             </h2>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Factory tools, OEM parts, and a spotless bay for every car that rolls in.
+            Vehicle-specific service for BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, and MINI.
+            Ask the shop about support for your exact model.
           </p>
         </div>
 

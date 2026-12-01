@@ -9,7 +9,7 @@ const homeLinks = [
   {
     href: "/",
     label: "Current site",
-    description: "The original Apex German Auto Care landing page.",
+    description: "The Boston-area German auto care concept.",
     number: "01",
   },
   {
@@ -38,18 +38,20 @@ const homeLinks = [
   },
 ];
 
-const links = [
-  { href: "#services", label: "Services" },
-  { href: "#why", label: "Why Apex" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#contact-quote", label: "Contact" },
-];
-
 export default function Navbar({ demo = false }: { demo?: boolean }) {
   const [open, setOpen] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const homeMenuRef = useRef<HTMLDivElement>(null);
+  const sectionLinks = [
+    { href: "#services", label: "Services" },
+    { href: "#why", label: "About" },
+    {
+      href: demo ? "#local-roads" : "#promotions",
+      label: demo ? "Local driving" : "Promotions",
+    },
+    { href: "#contact-quote", label: "Contact" },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -90,19 +92,19 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
       }`}
     >
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-md bg-primary text-sm font-black text-white glow-primary">
-            A
+            G
           </span>
           <span className="flex flex-col leading-none">
             <span className="text-sm font-semibold tracking-tight">{site.name}</span>
-            <span className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-              German Auto Care
+            <span className="hidden whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:block">
+              Boston&apos;s South End · Greater Boston
             </span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           <div className="relative" ref={homeMenuRef}>
             <button
               type="button"
@@ -164,10 +166,10 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
               </div>
             )}
           </div>
-          {links.map((l) => (
+          {sectionLinks.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={!demo && l.label === "Contact" ? "#book" : l.href}
               className="rounded-full px-3.5 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               {l.label}
@@ -175,28 +177,29 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-3 xl:flex">
           <ThemeToggle />
           <a
-            href={site.phoneHref}
-            className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-          >
-            {site.phone}
-          </a>
-          <a
             href={demo ? "#contact-quote" : "#book"}
-            className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] glow-primary"
+            className="shrink-0 whitespace-nowrap rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] glow-primary"
           >
-            Book Service
+            Request Estimate
           </a>
         </div>
 
+        <a
+          href={demo ? "#contact-quote" : "#book"}
+          className="hidden shrink-0 whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03] glow-primary lg:inline-flex xl:hidden"
+        >
+          Request Estimate
+        </a>
+
         <button
           type="button"
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="grid h-10 w-10 place-items-center rounded-md border border-border lg:hidden"
+          className="grid h-10 w-10 shrink-0 place-items-center rounded-md border border-border xl:hidden"
         >
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             {open ? (
@@ -209,7 +212,7 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
       </nav>
 
       {open && (
-        <div className="border-t border-border bg-background/95 px-5 pb-6 pt-2 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-border bg-background/95 px-5 pb-6 pt-2 backdrop-blur-xl xl:hidden">
           <div className="pb-2 pt-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Home · Landing page concepts
           </div>
@@ -224,10 +227,10 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
                 {item.label}
               </Link>
             ))}
-            {links.map((l) => (
+            {sectionLinks.map((l) => (
               <a
                 key={l.href}
-                href={l.href}
+                href={!demo && l.label === "Contact" ? "#book" : l.href}
                 onClick={() => setOpen(false)}
                 className="border-b border-border/60 py-3 text-sm text-muted-foreground"
               >
@@ -243,15 +246,9 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
             <a
               href={demo ? "#contact-quote" : "#book"}
               onClick={() => setOpen(false)}
-              className="rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-white glow-primary"
+              className="rounded-full bg-primary px-5 py-3 text-center text-sm font-semibold text-white glow-primary lg:hidden"
             >
-              Book Service
-            </a>
-            <a
-              href={site.phoneHref}
-              className="rounded-full border border-border px-5 py-3 text-center text-sm font-medium"
-            >
-              Call {site.phone}
+              Request Estimate
             </a>
           </div>
         </div>

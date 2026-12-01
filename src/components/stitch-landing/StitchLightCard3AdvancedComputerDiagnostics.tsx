@@ -1,0 +1,47 @@
+"use client";
+
+export default function StitchLightCard3AdvancedComputerDiagnostics() {
+  return (
+    <div
+      dangerouslySetInnerHTML={{ __html: `<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center text-primary-container group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[26px]">terminal</span>
+</div>
+<span class="font-label-technical text-label-technical font-bold uppercase px-space-xs py-1 rounded bg-surface-container-high text-on-surface">Waived w/ Repair</span>
+</div>
+<div class="mb-space-md">
+<span class="font-label-technical text-label-technical text-secondary uppercase font-semibold">Sensor &amp; Telemetry</span>
+<h3 class="font-title-lg text-title-lg text-on-surface mt-1">Advanced ECU &amp; Diagnostics</h3>
+</div>
+<div class="flex items-baseline gap-1 my-space-md p-space-sm bg-surface-container-low rounded-lg">
+<span class="font-label-technical text-label-technical uppercase text-secondary">Starting at</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">$89.00</span>
+</div>
+<ul class="flex flex-col gap-space-xs font-body-sm text-body-sm text-secondary mb-space-lg">
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Complete OBD-II live data analysis</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Check engine &amp; ABS sensor code audit</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Alternator, starter &amp; battery load test</span>
+</li>
+<li class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span>Fee credited 100% toward any repair</span>
+</li>
+</ul>
+</div>
+<a class="w-full py-space-sm px-space-md bg-surface-container hover:bg-primary-container hover:text-on-primary text-on-surface font-label-lg text-label-lg rounded text-center transition-colors" href="#booking">
+            Book Diagnostics
+          </a>
+</div>` }}
+    />
+  );
+}

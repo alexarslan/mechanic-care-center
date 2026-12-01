@@ -6,6 +6,7 @@ import BrandShowcase from "@/components/BrandShowcase";
 import Why from "@/components/Why";
 import Process from "@/components/Process";
 import Testimonials from "@/components/Testimonials";
+import Promotions from "@/components/Promotions";
 import FAQ from "@/components/FAQ";
 import Booking from "@/components/Booking";
 import Footer from "@/components/Footer";
@@ -23,6 +24,7 @@ export default function Home() {
         <Why />
         <Process />
         <Testimonials />
+        <Promotions />
         <FAQ />
         <Booking />
       </main>

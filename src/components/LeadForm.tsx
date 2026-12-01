@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { services, site } from "@/lib/site";
+import { services } from "@/lib/site";
 
 type Status = "idle" | "demo";
 
@@ -27,11 +27,8 @@ export default function LeadForm() {
         </span>
         <h3 className="mt-5 text-xl font-semibold">Demo only — request not sent.</h3>
         <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-          Your details were not sent or stored. Call{" "}
-          <a className="text-foreground underline" href={site.phoneHref}>{site.phone}</a>
-          {" "}or email{" "}
-          <a className="text-foreground underline" href={`mailto:${site.email}`}>{site.email}</a>
-          {" "}to contact the shop.
+          Your details were not sent or stored. This form previews how a Boston-area shop
+          could collect vehicle and service information.
         </p>
         <button
           type="button"
@@ -53,9 +50,9 @@ export default function LeadForm() {
         Demo only: this form does not send or store your details.
       </p>
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Full name" name="name" placeholder="Alex Rivera" required />
+        <Field label="Full name" name="name" placeholder="Your name" required />
         <Field label="Phone" name="phone" type="tel" placeholder="(555) 123-4567" required />
-        <Field label="Email" name="email" type="email" placeholder="you@email.com" />
+        <Field label="Email" name="email" type="email" placeholder="you@example.com" />
         <Field label="Vehicle" name="vehicle" placeholder="2019 BMW M340i" />
       </div>
 
@@ -101,7 +98,7 @@ export default function LeadForm() {
         Preview Demo Request
       </button>
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        No spam. No obligation. We&apos;ll confirm within business hours.
+        Demo only: submitting this form will not contact a shop.
       </p>
     </form>
   );

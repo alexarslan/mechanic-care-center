@@ -2,18 +2,18 @@ import { services } from "@/lib/site";
 
 export default function Services() {
   return (
-    <section id="services" className="relative py-24 sm:py-28">
+    <section id="services" className="relative scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            What we do
+            Boston South End &amp; Greater Boston
           </p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Every service your German car needs, under one roof.
+            German &amp; European auto care for Boston roads and New England seasons.
           </h2>
           <p className="mt-4 text-muted-foreground">
-            From a quick synthetic oil change to a full performance build — done to factory
-            spec, quoted upfront, and backed by a 24-month labor warranty.
+            From turbo engine oil intervals and brake wear to ignition, intake, and factory-level
+            diagnostics, recommendations start with your exact model and inspection findings.
           </p>
         </div>
 

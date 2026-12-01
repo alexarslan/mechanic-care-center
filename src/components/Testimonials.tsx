@@ -2,7 +2,7 @@ import { testimonials } from "@/lib/site";
 
 export default function Testimonials() {
   return (
-    <section id="reviews" className="py-24 sm:py-28">
+    <section id="reviews" className="scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
@@ -20,24 +20,24 @@ export default function Testimonials() {
         </div>
 
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {testimonials.map((t) => (
+          {testimonials.map((testimonial) => (
             <figure
-              key={t.name}
+              key={testimonial.name}
               className="flex flex-col rounded-2xl border border-border bg-card p-6"
             >
               <div className="flex gap-0.5 text-primary">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <svg key={i} className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                {Array.from({ length: 5 }).map((_, index) => (
+                  <svg key={index} className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2l3 6.5 7 .9-5 4.9 1.2 7L12 18l-6.2 3.3L7 14.3l-5-4.9 7-.9L12 2z" />
                   </svg>
                 ))}
               </div>
               <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground/90">
-                &ldquo;{t.quote}&rdquo;
+                &ldquo;{testimonial.quote}&rdquo;
               </blockquote>
               <figcaption className="mt-6 border-t border-border pt-4">
-                <div className="text-sm font-semibold">{t.name}</div>
-                <div className="text-xs text-muted-foreground">{t.car}</div>
+                <div className="text-sm font-semibold">{testimonial.name}</div>
+                <div className="text-xs text-muted-foreground">{testimonial.car}</div>
               </figcaption>
             </figure>
           ))}

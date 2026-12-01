@@ -1,15 +1,20 @@
-import { stats } from "@/lib/site";
+import { serviceHighlights } from "@/lib/site";
 
 export default function Stats() {
   return (
-    <section className="border-y border-border bg-card/30">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 py-12 sm:px-8 lg:grid-cols-4">
-        {stats.map((s) => (
-          <div key={s.label} className="px-2 py-4 text-center">
-            <div className="text-3xl font-semibold tracking-tight sm:text-4xl">{s.value}</div>
-            <div className="mt-1.5 text-xs uppercase tracking-wider text-muted-foreground">
-              {s.label}
-            </div>
+    <section
+      aria-label="German and European auto services"
+      className="border-y border-border bg-card/30"
+    >
+      <div className="mx-auto grid max-w-7xl auto-rows-fr grid-cols-2 gap-px px-5 py-12 sm:px-8 lg:grid-cols-4">
+        {serviceHighlights.map((service) => (
+          <div key={service.title} className="flex flex-col items-center px-2 py-4 text-center">
+            <h2 className="flex min-h-[2.4em] items-center justify-center text-xl font-semibold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+              {service.title}
+            </h2>
+            <p className="mt-1.5 min-h-[4.125em] text-xs leading-snug tracking-wider text-muted-foreground">
+              {service.description}
+            </p>
           </div>
         ))}
       </div>

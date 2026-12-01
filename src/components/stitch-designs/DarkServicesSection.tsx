@@ -5,9 +5,9 @@ export default function DarkServicesSection() {
         <div className={"flex flex-col md:flex-row md:items-end justify-between gap-space-md"}>
           <div className={"flex flex-col gap-space-sm max-w-2xl"}>
             <span className={"font-label-sm text-label-sm uppercase text-primary tracking-widest"}>01 / Core Capabilities</span>
-            <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>Engineered Maintenance &amp; Track Prep</h2>
+            <h2 className={"font-headline-lg text-headline-lg text-on-surface"}>German Car Service for Boston &amp; Greater Boston</h2>
           </div>
-          <p className={"font-body-md text-body-md text-secondary max-w-md"}>Every service bay is equipped with factory-grade diagnostic suites and torque-calibrated tooling for uncompromising mechanical integrity.</p>
+          <p className={"font-body-md text-body-md text-secondary max-w-md"}>Maintenance and repair shaped around your vehicle&apos;s needs and the road salt, potholes, and cold starts common in New England.</p>
         </div>
         <div className={"grid grid-cols-1 lg:grid-cols-3 gap-gutter"}>
           <article className={"group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-md hover:bg-surface-container-high transition-colors"}>
@@ -18,10 +18,10 @@ export default function DarkServicesSection() {
             </div>
             <div className={"flex flex-col flex-1 justify-between p-space-lg gap-space-lg"}>
               <div className={"flex flex-col gap-space-sm"}>
-                <h3 className={"font-headline-sm text-headline-sm text-on-surface"}>Synthetic Performance Oil &amp; Filter</h3>
-                <p className={"font-body-md text-body-md text-secondary"}>OEM-spec Liqui Moly &amp; Mobil 1 formulations, comprehensive multi-point underbody inspection, and digital service record entry.</p>
+                <h3 className={"font-headline-sm text-headline-sm text-on-surface"}>Oil &amp; Filter Service</h3>
+                <p className={"font-body-md text-body-md text-secondary"}>Oil and filters that meet your vehicle&apos;s requirements, with intervals based on its model and driving conditions.</p>
               </div>
-              <div className={"flex items-center justify-between pt-space-sm"}> <span className={"font-label-lg text-label-lg text-primary"}>From $245</span> <a className={"inline-flex items-center gap-1 font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors"} href={"#contact-quote"}> <span>Book Service</span> <span className={"material-symbols-outlined text-[16px]"}>arrow_outward</span> </a> </div>
+              <div className={"flex items-center justify-between pt-space-sm"}> <span className={"font-label-lg text-label-lg text-primary"}>Request estimate</span> <a className={"inline-flex items-center gap-1 font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors"} href={"#contact-quote"}> <span>Ask about service</span> <span className={"material-symbols-outlined text-[16px]"}>arrow_outward</span> </a> </div>
             </div>
           </article>
           <article className={"group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-md hover:bg-surface-container-high transition-colors"}>
@@ -32,10 +32,10 @@ export default function DarkServicesSection() {
             </div>
             <div className={"flex flex-col flex-1 justify-between p-space-lg gap-space-lg"}>
               <div className={"flex flex-col gap-space-sm"}>
-                <h3 className={"font-headline-sm text-headline-sm text-on-surface"}>Carbon-Ceramic &amp; Steel Rotor Service</h3>
-                <p className={"font-body-md text-body-md text-secondary"}>Brembo &amp; OEM pad replacement, high-temp Castrol SRF fluid flush, and precision caliper piston calibration.</p>
+                <h3 className={"font-headline-sm text-headline-sm text-on-surface"}>Brake Service &amp; Corrosion Checks</h3>
+                <p className={"font-body-md text-body-md text-secondary"}>Check pads, rotors, and brake-fluid condition, including wear or corrosion after a winter of road salt.</p>
               </div>
-              <div className={"flex items-center justify-between pt-space-sm"}> <span className={"font-label-lg text-label-lg text-primary"}>From $480</span> <a className={"inline-flex items-center gap-1 font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors"} href={"#contact-quote"}> <span>Book Service</span> <span className={"material-symbols-outlined text-[16px]"}>arrow_outward</span> </a> </div>
+              <div className={"flex items-center justify-between pt-space-sm"}> <span className={"font-label-lg text-label-lg text-primary"}>Estimate after inspection</span> <a className={"inline-flex items-center gap-1 font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors"} href={"#contact-quote"}> <span>Ask about service</span> <span className={"material-symbols-outlined text-[16px]"}>arrow_outward</span> </a> </div>
             </div>
           </article>
           <article className={"group flex flex-col rounded-xl bg-surface-container overflow-hidden shadow-md hover:bg-surface-container-high transition-colors"}>
@@ -46,10 +46,10 @@ export default function DarkServicesSection() {
             </div>
             <div className={"flex flex-col flex-1 justify-between p-space-lg gap-space-lg"}>
               <div className={"flex flex-col gap-space-sm"}>
-                <h3 className={"font-headline-sm text-headline-sm text-on-surface"}>Factory Diagnostics &amp; Performance Calibration</h3>
-                <p className={"font-body-md text-body-md text-secondary"}>PIWIS &amp; ISTA factory diagnostics, iridium spark plugs, ignition coil packs, and serpentine drive belt service.</p>
+                <h3 className={"font-headline-sm text-headline-sm text-on-surface"}>Diagnostics &amp; Cold-Start Concerns</h3>
+                <p className={"font-body-md text-body-md text-secondary"}>Investigate warning lights, hard cold starts, and drivability issues with tests selected for your vehicle.</p>
               </div>
-              <div className={"flex items-center justify-between pt-space-sm"}> <span className={"font-label-lg text-label-lg text-primary"}>From $390</span> <a className={"inline-flex items-center gap-1 font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors"} href={"#contact-quote"}> <span>Book Service</span> <span className={"material-symbols-outlined text-[16px]"}>arrow_outward</span> </a> </div>
+              <div className={"flex items-center justify-between pt-space-sm"}> <span className={"font-label-lg text-label-lg text-primary"}>Estimate after inspection</span> <a className={"inline-flex items-center gap-1 font-label-lg text-label-lg text-on-surface hover:text-primary transition-colors"} href={"#contact-quote"}> <span>Ask about service</span> <span className={"material-symbols-outlined text-[16px]"}>arrow_outward</span> </a> </div>
             </div>
           </article>
         </div>

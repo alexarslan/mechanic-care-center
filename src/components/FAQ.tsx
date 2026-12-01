@@ -7,7 +7,7 @@ export default function FAQ() {
         <div className="text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">FAQ</p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Questions, answered straight.
+            Common questions from Boston&apos;s South End and Greater Boston drivers.
           </h2>
         </div>
 

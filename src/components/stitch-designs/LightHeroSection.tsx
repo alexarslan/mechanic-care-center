@@ -6,9 +6,9 @@ export default function LightHeroSection() {
       <div className={"max-w-7xl mx-auto px-margin py-space-xl"}>
         <div className={"flex flex-col lg:flex-row items-center gap-space-xl"}>
           <div className={"w-full lg:w-5/12 flex flex-col items-start"}>
-            <div className={"inline-flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full mb-space-lg"}> <span className={"w-2 h-2 rounded-full bg-secondary"}></span> <span className={"font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"}>Stuttgart-Trained Specialists</span> </div>
-            <h1 className={"font-display-lg text-display-lg text-on-surface mb-space-md"}>Precision German Engineering. Perfected.</h1>
-            <p className={"font-body-lg text-body-lg text-on-surface-variant mb-space-lg"}>Factory-level diagnostics, motorsport-grade maintenance, and surgical mechanical care for Porsche, BMW M, Mercedes-AMG, and Audi Sport.</p>
+            <div className={"inline-flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-xs rounded-full mb-space-lg"}> <span className={"w-2 h-2 rounded-full bg-secondary"}></span> <span className={"font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant"}>Boston &amp; Greater Boston</span> </div>
+            <h1 className={"font-display-lg text-display-lg text-on-surface mb-space-md"}>German Auto Care for Boston Roads.</h1>
+            <p className={"font-body-lg text-body-lg text-on-surface-variant mb-space-lg"}>Maintenance and diagnostics for BMW, Mercedes-Benz, Porsche, Audi, VW, and MINI—with seasonal attention to road salt, potholes, and cold starts.</p>
             <div className={"flex flex-wrap items-center gap-space-md"}> <a className={"bg-primary text-on-primary hover:bg-primary-container hover:text-on-primary-container font-label-lg text-label-lg px-space-lg py-space-md rounded-full shadow-sm transition-all"} href={"#contact-quote"}>Get a Quote</a> <a className={"bg-surface-container-low text-on-surface hover:bg-surface-container font-label-lg text-label-lg px-space-lg py-space-md rounded-full transition-colors"} href={"#services"}>Explore Services</a> </div>
           </div>
           <div className={"w-full lg:w-7/12 relative"}>
@@ -18,11 +18,11 @@ export default function LightHeroSection() {
                 <div className={"flex items-center gap-space-sm"}>
                   <span className={"material-symbols-outlined text-primary"}>verified</span>
                   <div>
-                    <p className={"font-label-lg text-label-lg text-on-surface"}>OEM-Spec Calibration</p>
-                    <p className={"font-body-sm text-body-sm text-on-surface-variant"}>PIWIS III &amp; ISTA Factory Telemetry</p>
+                    <p className={"font-label-lg text-label-lg text-on-surface"}>New England Seasons</p>
+                      <p className={"font-body-sm text-body-sm text-on-surface-variant"}>Salt, potholes &amp; cold starts</p>
                   </div>
                 </div>
-                <div className={"flex items-center gap-space-sm"}> <span className={"font-label-md text-label-md text-on-surface-variant"}>Next Available Bay:</span> <span className={"font-label-lg text-label-lg text-primary"}>Tomorrow, 8:00 AM</span> </div>
+                <div className={"flex items-center gap-space-sm"}> <span className={"font-label-md text-label-md text-on-surface-variant"}>Service area:</span> <span className={"font-label-lg text-label-lg text-primary"}>Greater Boston</span> </div>
               </div>
             </div>
           </div>
