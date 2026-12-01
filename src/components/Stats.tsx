@@ -1,9 +1,10 @@
-import { serviceHighlights } from "@/lib/site";
+import { serviceHighlights, type ShopConfig } from "@/lib/site";
 
-export default function Stats() {
+export default function Stats({ shop }: { shop?: ShopConfig }) {
+  const aria = shop?.stats.ariaLabel ?? "Auto repair services";
   return (
     <section
-      aria-label="German and European auto services"
+      aria-label={aria}
       className="border-y border-border bg-card/30"
     >
       <div className="mx-auto grid max-w-7xl auto-rows-fr grid-cols-2 gap-px px-5 py-12 sm:px-8 lg:grid-cols-4">

@@ -1,6 +1,8 @@
-import { testimonials } from "@/lib/site";
+import { defaultShop, testimonials as shopTestimonials, type ShopConfig } from "@/lib/site";
 
-export default function Testimonials() {
+export default function Testimonials({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const testimonials = shop.testimonials ?? shopTestimonials;
+  const reviews = shop.reviews;
   return (
     <section id="reviews" className="scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -10,12 +12,12 @@ export default function Testimonials() {
               Loved by owners
             </p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-              4.9 stars from people who are picky about their cars.
+              {reviews.heading}
             </h2>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2">
             <span className="text-primary">★★★★★</span>
-            <span className="text-sm text-muted-foreground">4.9 · 400+ reviews</span>
+            <span className="text-sm text-muted-foreground">{reviews.rating}</span>
           </div>
         </div>
 

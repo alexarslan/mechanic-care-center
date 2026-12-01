@@ -1,15 +1,6 @@
 import Image from "next/image";
 import { assetPath } from "@/lib/assets";
-import { site } from "@/lib/site";
-
-const brandDomains: Record<(typeof site.brands)[number], string> = {
-  BMW: "bmw.com",
-  "Mercedes-Benz": "mercedes-benz.com",
-  Audi: "audi.com",
-  Porsche: "porsche.com",
-  Volkswagen: "volkswagen.com",
-  MINI: "mini.com",
-};
+import { defaultShop, type ShopConfig } from "@/lib/site";
 
 const brandfetchClientId = process.env.BRANDFETCH_API_CLIENT_ID?.trim();
 
@@ -17,7 +8,7 @@ function brandfetchLogoUrl(domain: string, clientId: string, theme: "light" | "d
   return `https://cdn.brandfetch.io/domain/${encodeURIComponent(domain)}/w/230/h/46/theme/${theme}/logo/fallback/lettermark?c=${encodeURIComponent(clientId)}`;
 }
 
-export default function Hero() {
+export default function Hero({ shop = defaultShop }: { shop?: ShopConfig }) {
   return (
     <section id="top" className="relative overflow-hidden pb-8 pt-28 sm:pt-32">
       <div className="pointer-events-none absolute inset-0">
@@ -47,26 +38,24 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-60" />
       <div
         className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[820px] -translate-x-1/2 rounded-full opacity-40 blur-[120px]"
-        style={{ background: "radial-gradient(circle, rgba(226,0,26,0.6), transparent 70%)" }}
+        style={{ background: `radial-gradient(circle, ${shop.colors.primary}99, transparent 70%)` }}
       />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-3.5 py-1.5 text-xs text-muted-foreground backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            {site.tagline}
+            {shop.tagline}
           </span>
 
           <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl">
-            German &amp; European auto care,
+            {shop.hero.lead}
             <br />
-            <span className="text-primary">for Boston&apos;s South End.</span>
+            <span className="text-primary">{shop.hero.tail}</span>
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-balance text-base text-muted-foreground sm:text-lg">
-            Service for BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, and MINI across Boston and
-            Greater Boston, with model-specific diagnostics, factory-interval maintenance, and
-            OEM/OE parts options.
+            {shop.hero.body}
           </p>
 
           <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -84,18 +73,16 @@ export default function Hero() {
             </a>
           </div>
 
-          <p className="mt-5 text-xs text-muted-foreground">
-            South End &amp; Greater Boston · Review findings and estimates before repair work
-          </p>
+          <p className="mt-5 text-xs text-muted-foreground">{shop.hero.note}</p>
         </div>
       </div>
 
-      <BrandStrip />
+      <BrandStrip shop={shop} />
     </section>
   );
 }
 
-function BrandStrip() {
+function BrandStrip({ shop }: { shop: ShopConfig }) {
   return (
     <div className="relative mt-16 border-y border-border bg-card/30 py-5">
       <div className="relative w-full overflow-hidden">
@@ -108,20 +95,13 @@ function BrandStrip() {
               aria-hidden={copy > 0}
               className="flex w-max shrink-0 items-center gap-8 pr-4 sm:gap-10 sm:pr-5"
             >
-              {site.brands.map((brand) => (
-                <div
-                  key={brand}
-                  className={`flex ${brand === "Mercedes-Benz" ? "h-10" : "h-8"} shrink-0 items-center`}
-                >
-                  {brand === "Porsche" ? (
-                    <span className="text-sm font-bold tracking-[0.28em] text-foreground">
-                      PORSCHE
-                    </span>
-                  ) : brand === "BMW" && brandfetchClientId ? (
+              {shop.brands.map((brand) => (
+                <div key={brand} className="flex h-9 shrink-0 items-center">
+                  {brandfetchClientId && shop.brandDomains[brand] ? (
                     <>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={brandfetchLogoUrl(brandDomains[brand], brandfetchClientId)}
+                        src={brandfetchLogoUrl(shop.brandDomains[brand], brandfetchClientId)}
                         alt={`${brand} logo`}
                         width={230}
                         height={46}
@@ -130,23 +110,11 @@ function BrandStrip() {
                       />
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={brandfetchLogoUrl(brandDomains[brand], brandfetchClientId, "dark")}
+                        src={brandfetchLogoUrl(shop.brandDomains[brand], brandfetchClientId, "dark")}
                         alt={`${brand} logo`}
                         width={230}
                         height={46}
                         className="brandfetch-mark brandfetch-mark--light-surface brandfetch-mark--native-color h-7 w-auto max-w-[150px] object-contain"
-                        loading="lazy"
-                      />
-                    </>
-                  ) : brandfetchClientId ? (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={brandfetchLogoUrl(brandDomains[brand], brandfetchClientId)}
-                        alt={`${brand} logo`}
-                        width={230}
-                        height={46}
-                        className={`brandfetch-mark w-auto object-contain opacity-80 ${brand === "Mercedes-Benz" ? "h-9 max-w-[170px]" : "h-7 max-w-[150px]"}`}
                         loading="lazy"
                       />
                     </>

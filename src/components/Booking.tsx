@@ -1,12 +1,12 @@
-import { site } from "@/lib/site";
+import { defaultShop, type ShopConfig } from "@/lib/site";
 import LeadForm from "./LeadForm";
 
-export default function Booking() {
+export default function Booking({ shop = defaultShop }: { shop?: ShopConfig }) {
   return (
     <section id="book" className="relative scroll-mt-24 overflow-hidden border-t border-border py-24 sm:py-28">
       <div
         className="pointer-events-none absolute -bottom-40 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full opacity-30 blur-[120px]"
-        style={{ background: "radial-gradient(circle, rgba(226,0,26,0.6), transparent 70%)" }}
+        style={{ background: `radial-gradient(circle, ${shop.colors.primary}99, transparent 70%)` }}
       />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:items-start">
         <div className="lg:sticky lg:top-28">
@@ -33,21 +33,21 @@ export default function Booking() {
               </span>
               <div>
                 <div className="text-xs text-muted-foreground">Service area</div>
-                <div className="text-sm font-semibold">{site.serviceArea}</div>
+                <div className="text-sm font-semibold">{shop.serviceArea}</div>
               </div>
               </div>
               <p className="ml-14 mt-2 text-xs leading-relaxed text-muted-foreground">
-                {site.nearbyCommunities}
+                {shop.nearbyCommunities}
               </p>
             </div>
 
             <div className="rounded-xl border border-border bg-card p-4">
-              <div className="text-xs text-muted-foreground">Boston-area driving</div>
-              <ul className="mt-2 space-y-1 text-sm">
-                <li className="text-muted-foreground">Winter road salt and corrosion</li>
-                <li className="text-muted-foreground">Pothole-related tire and suspension checks</li>
-                <li className="text-muted-foreground">Cold starts and seasonal maintenance</li>
-              </ul>
+              <div className="text-xs text-muted-foreground">{shop.seasonal.heading}</div>
+            <ul className="mt-2 space-y-1 text-sm">
+              {shop.seasonal.items.map((item) => (
+                <li key={item} className="text-muted-foreground">{item}</li>
+              ))}
+            </ul>
             </div>
           </div>
         </div>

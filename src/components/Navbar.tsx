@@ -2,15 +2,27 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { defaultShop, type ShopConfig } from "@/lib/site";
 import ThemeToggle from "./ThemeToggle";
 
 const homeLinks = [
   {
-    href: "/",
-    label: "Current site",
-    description: "The Boston-area German auto care concept.",
+    href: "/shop/european",
+    label: "European specialist",
+    description: "German & European auto care concept.",
     number: "01",
+  },
+  {
+    href: "/shop/trust",
+    label: "Family trust shop",
+    description: "Everyday makes, photo-documented estimates.",
+    number: "02",
+  },
+  {
+    href: "/shop/performance",
+    label: "Performance shop",
+    description: "Documented builds, dyno-verified results.",
+    number: "03",
   },
   {
     href: "/stitch/light",
@@ -38,7 +50,13 @@ const homeLinks = [
   },
 ];
 
-export default function Navbar({ demo = false }: { demo?: boolean }) {
+export default function Navbar({
+  demo = false,
+  shop = defaultShop,
+}: {
+  demo?: boolean;
+  shop?: ShopConfig;
+}) {
   const [open, setOpen] = useState(false);
   const [homeOpen, setHomeOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -94,12 +112,12 @@ export default function Navbar({ demo = false }: { demo?: boolean }) {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <span className="grid h-9 w-9 place-items-center rounded-md bg-primary text-sm font-black text-white glow-primary">
-            G
+            {shop.shortName.charAt(0)}
           </span>
           <span className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight">{site.name}</span>
+            <span className="text-sm font-semibold tracking-tight">{shop.name}</span>
             <span className="hidden whitespace-nowrap text-[10px] uppercase tracking-[0.18em] text-muted-foreground sm:block">
-              Boston&apos;s South End · Greater Boston
+              {shop.serviceArea}
             </span>
           </span>
         </Link>

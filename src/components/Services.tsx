@@ -1,24 +1,23 @@
-import { services } from "@/lib/site";
+import { defaultShop, type ShopConfig } from "@/lib/site";
 
-export default function Services() {
+export default function Services({ shop = defaultShop }: { shop?: ShopConfig }) {
   return (
     <section id="services" className="relative scroll-mt-24 py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-            Boston South End &amp; Greater Boston
+            {shop.servicesIntro.label}
           </p>
           <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            German &amp; European auto care for Boston roads and New England seasons.
+            {shop.servicesIntro.heading}
           </h2>
           <p className="mt-4 text-muted-foreground">
-            From turbo engine oil intervals and brake wear to ignition, intake, and factory-level
-            diagnostics, recommendations start with your exact model and inspection findings.
+            {shop.servicesIntro.body}
           </p>
         </div>
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
+          {shop.services.map((s) => (
             <article
               key={s.slug}
               className={`group relative flex flex-col rounded-2xl border bg-card p-6 transition-colors hover:border-foreground/20 ${

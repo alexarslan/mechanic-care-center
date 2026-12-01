@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { services } from "@/lib/site";
+import { defaultShop, type ShopConfig } from "@/lib/site";
 
 type Status = "idle" | "demo";
 
-export default function LeadForm() {
+export default function LeadForm({ shop = defaultShop }: { shop?: ShopConfig }) {
   const [status, setStatus] = useState<Status>("idle");
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -27,8 +27,7 @@ export default function LeadForm() {
         </span>
         <h3 className="mt-5 text-xl font-semibold">Demo only — request not sent.</h3>
         <p className="mt-2 max-w-xs text-sm text-muted-foreground">
-          Your details were not sent or stored. This form previews how a Boston-area shop
-          could collect vehicle and service information.
+          {shop.formNote}
         </p>
         <button
           type="button"
@@ -69,7 +68,7 @@ export default function LeadForm() {
           <option value="" disabled>
             Select a service
           </option>
-          {services.map((s) => (
+          {shop.services.map((s) => (
             <option key={s.slug} value={s.name}>
               {s.name}
             </option>

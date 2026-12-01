@@ -1,30 +1,23 @@
 import Image from "next/image";
 import { assetPath } from "@/lib/assets";
+import { defaultShop, type ShopConfig } from "@/lib/site";
 
-const gallery = [
-  { src: "/images/bmw.jpg", alt: "BMW on the lift", label: "BMW", span: "sm:col-span-2 sm:row-span-2" },
-  { src: "/images/mercedes.jpg", alt: "Mercedes-Benz detail", label: "Mercedes-Benz", span: "" },
-  { src: "/images/audi.jpg", alt: "Audi performance", label: "Audi", span: "" },
-  { src: "/images/engine.jpg", alt: "Engine bay service", label: "Engine Care", span: "" },
-  { src: "/images/mercedes-amg-detailing.jpg", alt: "Green Mercedes-AMG GT in a showroom", label: "Detailing", span: "sm:col-span-2" },
-];
-
-export default function BrandShowcase() {
+export default function BrandShowcase({ shop = defaultShop }: { shop?: ShopConfig }) {
+  const gallery = shop.brandsShowcase.gallery;
   return (
     <section className="border-t border-border bg-card/20 py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-              German marques
+              {shop.brandsShowcase.label}
             </p>
             <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-              German marques for Boston&apos;s South End roads and Greater Boston commutes.
+              {shop.brandsShowcase.heading}
             </h2>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">
-            Vehicle-specific service for BMW, Mercedes-Benz, Audi, Porsche, Volkswagen, and MINI.
-            Ask the shop about support for your exact model.
+            {shop.brandsShowcase.blurb}
           </p>
         </div>
 
