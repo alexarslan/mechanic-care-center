@@ -6,6 +6,7 @@ import {
   Noto_Serif,
   Public_Sans,
 } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import Script from "next/script";
 import { assetPath } from "@/lib/assets";
 import { services, site } from "@/lib/site";
@@ -124,6 +125,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${inter.variable} ${notoSerif.variable} ${publicSans.variable} h-full antialiased`}
     >
+      {process.env.NODE_ENV === "production" && (
+        <GoogleTagManager gtmId="GTM-PRCHFZ3Z" />
+      )}
       <head>
         <Script id="theme-preference-init" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`}
